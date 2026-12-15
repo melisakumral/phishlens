@@ -240,16 +240,16 @@ func (s *Server) Handler() http.Handler {
 	}
 	mux.Handle("GET /", http.FileServer(http.FS(sub)))
 	api := map[string]http.HandlerFunc{
-		"GET /api/overview":       s.handleOverview,
-		"GET /api/messages":       s.handleMessages,
-		"GET /api/messages/{id}":  s.handleMessage,
-		"GET /api/links":          s.handleLinks,
-		"GET /api/attachments":    s.handleAttachments,
-		"GET /api/history":        s.handleHistory,
-		"GET /api/rules":          s.handleRules,
-		"POST /api/analyze":       s.handleAnalyze,
-		"GET /api/events":         s.handleEvents,
-		"DELETE /api/uploads":     s.handleClearUploads,
+		"GET /api/overview":      s.handleOverview,
+		"GET /api/messages":      s.handleMessages,
+		"GET /api/messages/{id}": s.handleMessage,
+		"GET /api/links":         s.handleLinks,
+		"GET /api/attachments":   s.handleAttachments,
+		"GET /api/history":       s.handleHistory,
+		"GET /api/rules":         s.handleRules,
+		"POST /api/analyze":      s.handleAnalyze,
+		"GET /api/events":        s.handleEvents,
+		"DELETE /api/uploads":    s.handleClearUploads,
 	}
 	for pattern, h := range api {
 		mux.Handle(pattern, s.guard(h))
