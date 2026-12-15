@@ -338,15 +338,25 @@ func (s *Server) handleMessages(w http.ResponseWriter, _ *http.Request) {
 	writeJSON(w, http.StatusOK, s.summaries())
 }
 
+// handleMessage returns one report with the message list, so the anatomy
+// page needs a single request. The id "top" picks the riskiest message.
 func (s *Server) handleMessage(w http.ResponseWriter, r *http.Request) {
-	s.mu.RLock()
-	e := s.byID[r.PathValue("id")]
-	s.mu.RUnlock()
+	id := r.PathValue("id")
+	var e *entry
+	if id == "top" {
+		if all := s.reports(); len(all) > 0 {
+			e = all[0]
+		}
+	} else {
+		s.mu.RLock()
+		e = s.byID[id]
+		s.mu.RUnlock()
+	}
 	if e == nil {
 		writeJSON(w, http.StatusNotFound, map[string]string{"error": "no such message"})
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"source": e.source, "report": e.report})
+	writeJSON(w, http.StatusOK, map[string]any{"source": e.source, "report": e.report, "messages": s.summaries()})
 }
 
 func (s *Server) handleLinks(w http.ResponseWriter, _ *http.Request) {
