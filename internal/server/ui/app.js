@@ -147,7 +147,7 @@
         <div class="card kpi"><h3>Risky links</h3><div class="val">${s.riskyLinks}<small>of ${s.links}</small></div>
           <div class="sub">${s.riskyAttachments} of ${s.attachments} attachments flagged</div>${bars([s.links - s.riskyLinks, s.riskyLinks, s.attachments - s.riskyAttachments, s.riskyAttachments], [cssVar('--cyan-2'), cssVar('--crimson'), cssVar('--cyan-2'), cssVar('--crimson')])}</div>
       </div>
-      <div class="grid g-wide section">
+      <div class="section">
         <div class="card"><h3>Messages by risk <span class="muted small">click a row to x-ray it</span></h3>
           <table><thead><tr><th>Score</th><th>Level</th><th>Message</th><th>Layers</th><th>Top finding</th></tr></thead><tbody>
           ${msgs.map((m) => `<tr class="click" data-id="${esc(m.id)}">
@@ -159,7 +159,8 @@
           </tbody></table>
           ${ov.errors.length ? `<p class="small" style="color:var(--crimson)">${ov.errors.map(esc).join('<br>')}</p>` : ''}
         </div>
-        <div class="grid" style="align-content:start">
+      </div>
+      <div class="grid g3 section">
           <div class="card"><h3>Level distribution</h3>
             <div class="stack">${LEVELS.map((l) => `<span title="${l}" style="width:${((s.levels[l] || 0) / s.messages) * 100}%;background:${lvColor(l)}"></span>`).join('')}</div>
             <div class="legend">${LEVELS.map((l) => `<span><i style="background:${lvColor(l)}"></i>${l} ${s.levels[l] || 0}</span>`).join('')}</div></div>
@@ -174,7 +175,6 @@
                 <span><i style="background:var(--cyan)"></i>English ${s.langs.en || 0}</span>
                 <span><i style="background:var(--violet)"></i>mixed or unknown ${(s.langs.mixed || 0) + (s.langs.unknown || 0)}</span>
               </div></div></div>
-        </div>
       </div>`;
     $$('tr.click', el).forEach((tr) => tr.addEventListener('click', () => { location.hash = '#/anatomy/' + tr.dataset.id; }));
   }
@@ -233,7 +233,7 @@
         transform="rotate(-90 110 110)"/>
       <text class="num" x="110" y="118" text-anchor="middle" data-score="${score}">${reduced ? score : 0}</text>
       <text class="of" x="110" y="140" text-anchor="middle">out of 100</text>
-      <text class="lvl" x="110" y="78" text-anchor="middle" fill="${col}" style="fill:${col}">${esc(level)}</text>
+      <text class="lvl" x="110" y="66" text-anchor="middle" fill="${col}" style="fill:${col}">${esc(level)}</text>
     </svg>`;
   }
 
@@ -252,14 +252,19 @@
   }
 
   async function renderAnatomy(el, id) {
-    const ov = await loadOverview();
-    if (!ov.messages.length) {
-      el.innerHTML = `<div class="card">${emptyState('Nothing to x-ray', 'Analyze an .eml file to see its layers here.')}</div>`;
-      return;
+    let data;
+    try {
+      data = await api('/api/messages/' + encodeURIComponent(id || 'top'));
+    } catch (err) {
+      if (!id) {
+        el.innerHTML = `<div class="card">${emptyState('Nothing to x-ray', 'Analyze an .eml file to see its layers here.')}</div>`;
+        return;
+      }
+      data = await api('/api/messages/top');
     }
-    const pick = id && ov.messages.find((m) => m.id === id) ? id : ov.messages[0].id;
-    const data = await api('/api/messages/' + encodeURIComponent(pick));
+    const ov = { messages: data.messages };
     const r = data.report;
+    const pick = r.id;
     const layer = Object.fromEntries((r.layers || []).map((l) => [l.name, l]));
     const by = (name) => r.findings.filter((f) => f.layer === name);
     const risky = (name) => layer[name] && layer[name].findings > 0 && layer[name].score >= 15;
@@ -268,7 +273,7 @@
     const head = (name, title) => `<span class="tag">${name[0].toUpperCase()}</span><h4>${title}<b>${layer[name] ? layer[name].score : 0}/100</b></h4>`;
 
     const hops = r.received || [];
-    const route = hops.length ? `<div class="route">${hops.map((h, i) => `${i ? '<span class="arrow">&rarr;</span>' : ''}<span class="hop">${esc(h.from || h.rdns || '?')}<small>${esc(h.ip || 'no ip')}${h.delay ? ' &middot; +' + esc(h.delay) : ''}</small></span>`).join('')}<span class="arrow">&rarr;</span><span class="hop">${esc(hops[hops.length - 1].by || 'inbox')}<small>final</small></span></div>` : '<p class="empty-layer">No Received headers.</p>';
+    const route = hops.length ? `<div class="route">${hops.map((h, i) => `${i ? '<span class="arrow">&rarr;</span>' : ''}<span class="hop">${esc(h.from || h.rdns || '?')}<small>${esc(h.ip || 'no ip')}${h.delay ? ' &middot; ' + (h.delay[0] === '-' ? '' : '+') + esc(h.delay) : ''}</small></span>`).join('')}<span class="arrow">&rarr;</span><span class="hop">${esc(hops[hops.length - 1].by || 'inbox')}<small>final</small></span></div>` : '<p class="empty-layer">No Received headers.</p>';
 
     const linksHTML = r.links.length ? r.links.map((l) => `<div class="linkrow">
         <span class="shown">${esc(l.text || l.url)}</span><span class="arrow">&rarr;</span>
@@ -426,7 +431,7 @@
           ${p.patterns.slice(0, 6).map((x) => `<code class="pattern">${esc(x)}</code>`).join('')}${p.patterns.length > 6 ? `<span class="muted small">and ${p.patterns.length - 6} more</span>` : ''}</div>`).join('')}</div>`
         : `<div class="card"><table><thead><tr><th>Rule</th><th>Category</th><th>Weight</th><th>What it means</th></tr></thead><tbody>
         ${visible.map((r) => `<tr style="${r.enabled ? '' : 'opacity:.45'}"><td class="mono small">${esc(r.id)}</td><td><span class="chip">${esc(r.category)}</span></td>
-          <td class="mono"><span class="wbar"><span style="width:${(r.weight / 50) * 100}%"></span></span>${r.weight}</td>
+          <td class="mono" style="white-space:nowrap"><span class="wbar"><span style="width:${(r.weight / 50) * 100}%"></span></span>${r.weight}</td>
           <td><b>${esc(r.title)}</b>${r.enabled ? '' : ' <span class="chip warn">disabled</span>'}<div class="muted small">${esc(r.detail)}</div></td></tr>`).join('')}
         </tbody></table></div>`}
       </div>
