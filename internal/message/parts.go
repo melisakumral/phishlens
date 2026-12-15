@@ -58,7 +58,7 @@ func (w *walker) walk(h textproto.MIMEHeader, body io.Reader, path string, depth
 	w.msg.Parts = append(w.msg.Parts, p)
 
 	isFile := disp == "attachment" || p.Filename != "" ||
-		!(strings.HasPrefix(ctype, "text/") || strings.HasPrefix(ctype, "multipart/"))
+		!strings.HasPrefix(ctype, "text/") && !strings.HasPrefix(ctype, "multipart/")
 	switch {
 	case !isFile && ctype == "text/html":
 		w.msg.HTML += DecodeCharset(p.Charset, data)
