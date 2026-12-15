@@ -1,0 +1,19 @@
+{
+  "protectedDomains": ["bank.example.com", "account.example.com", "kargo.example.com", "corp.example.com"],
+  "shorteners": ["kisa.example.net"],
+  "freeMail": ["mail.example.net"],
+  "rules": [
+    {"id": "link.insecure", "weight": 8}
+  ],
+  "phrases": [
+    {
+      "id": "local.invoice",
+      "lang": "en",
+      "kind": "lure",
+      "topic": "invoice",
+      "weight": 10,
+      "title": "Invoice pretext (local rule)",
+      "patterns": ["unpaid invoice", "enable (editing|content)", "password: ?[0-9]+"]
+    }
+  ]
+}
