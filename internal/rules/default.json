@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "rules": [
+    {"id": "auth.spf_fail", "category": "sender", "weight": 25, "title": "SPF failed", "description": "The receiving server recorded spf=fail: the sending host is not allowed to send for the envelope domain."},
+    {"id": "auth.spf_softfail", "category": "sender", "weight": 12, "title": "SPF soft fail", "description": "spf=softfail: the domain owner says the host is probably not allowed to send for it."},
+    {"id": "auth.dkim_fail", "category": "sender", "weight": 20, "title": "DKIM signature failed", "description": "dkim=fail: the message was changed after signing or the signature is forged."},
+    {"id": "auth.dkim_none", "category": "sender", "weight": 6, "title": "No DKIM signature", "description": "dkim=none: nothing ties the message to the domain that sent it."},
+    {"id": "auth.dmarc_fail", "category": "sender", "weight": 30, "title": "DMARC failed", "description": "dmarc=fail: the visible From domain is not aligned with a passing SPF or DKIM result."},
+    {"id": "auth.missing", "category": "sender", "weight": 8, "title": "No authentication results", "description": "No Authentication-Results or Received-SPF header, so no server vouched for the sender."},
+    {"id": "sender.reply_to_mismatch", "category": "sender", "weight": 20, "title": "Replies go elsewhere", "description": "The Reply-To domain differs from the From domain: answers reach someone other than the apparent sender."},
+    {"id": "sender.return_path_mismatch", "category": "sender", "weight": 10, "title": "Bounce address differs", "description": "The Return-Path (envelope sender) domain is unrelated to the From domain."},
+    {"id": "sender.display_name_spoof", "category": "sender", "weight": 25, "title": "Display name carries another address", "description": "The display name contains an address or domain that is not the real sending address."},
+    {"id": "sender.freemail_brand", "category": "sender", "weight": 18, "title": "Organisation name on a free mailbox", "description": "The display name claims a bank, courier, office or executive while the address is a free-mail account."},
+    {"id": "sender.lookalike_domain", "category": "sender", "weight": 40, "title": "Look-alike sender domain", "description": "The From domain mixes alphabets, uses punycode or imitates a protected domain."},
+    {"id": "sender.message_id_mismatch", "category": "sender", "weight": 5, "title": "Message-ID from another domain", "description": "The Message-ID was minted by a domain unrelated to the From domain."},
+    {"id": "received.time_order", "category": "sender", "weight": 10, "title": "Received chain out of order", "description": "A later hop is stamped before an earlier one: the chain may be forged or the clock is wrong."},
+    {"id": "received.many_hops", "category": "sender", "weight": 5, "title": "Unusually long route", "description": "More than eight Received hops."},
+    {"id": "link.text_mismatch", "category": "links", "weight": 30, "title": "Link text shows another address", "description": "The visible text names one domain while the link opens a different one."},
+    {"id": "link.shortener", "category": "links", "weight": 15, "title": "Shortened link", "description": "A URL shortener hides the destination until it is opened."},
+    {"id": "link.ip_host", "category": "links", "weight": 25, "title": "Link to a bare IP address", "description": "Legitimate services link to names, not raw IP addresses."},
+    {"id": "link.punycode", "category": "links", "weight": 20, "title": "Punycode domain", "description": "An xn-- label hides non-ASCII letters that may imitate another domain."},
+    {"id": "link.mixed_script", "category": "links", "weight": 40, "title": "Mixed alphabets in a domain", "description": "A domain label mixes Latin with Cyrillic or Greek letters that look the same."},
+    {"id": "link.lookalike", "category": "links", "weight": 40, "title": "Look-alike of a protected domain", "description": "After mapping confusable letters, the domain reads as a protected one but is not."},
+    {"id": "link.userinfo", "category": "links", "weight": 30, "title": "Credentials trick in URL", "description": "Text before an @ in the URL makes it look like one site while it opens another."},
+    {"id": "link.insecure", "category": "links", "weight": 5, "title": "Unencrypted link", "description": "The link uses plain http."},
+    {"id": "link.script_scheme", "category": "links", "weight": 30, "title": "Script or data link", "description": "A javascript: or data: link runs code or renders a page inside the mail client."},
+    {"id": "html.form", "category": "links", "weight": 30, "title": "Form inside the mail", "description": "The HTML body contains a form; legitimate mail does not collect input."},
+    {"id": "html.hidden_text", "category": "content", "weight": 8, "title": "Hidden text", "description": "Text hidden with display:none or a zero font size, often used to slip past filters."},
+    {"id": "att.double_extension", "category": "attachments", "weight": 45, "title": "Double extension", "description": "A document extension followed by an executable one, such as invoice.pdf.exe."},
+    {"id": "att.executable", "category": "attachments", "weight": 40, "title": "Executable or script attachment", "description": "The file runs code when opened."},
+    {"id": "att.rtlo", "category": "attachments", "weight": 50, "title": "Right-to-left override in name", "description": "A U+202E character reverses part of the file name to disguise the real extension."},
+    {"id": "att.macro_office", "category": "attachments", "weight": 40, "title": "Office file with macros", "description": "A macro-enabled extension or an embedded vbaProject.bin / VBA storage."},
+    {"id": "att.ole_container", "category": "attachments", "weight": 20, "title": "Legacy Office (OLE) container", "description": "An OLE2 compound file (.doc, .xls), the classic carrier for macros and exploits."},
+    {"id": "att.encrypted_archive", "category": "attachments", "weight": 30, "title": "Password-protected archive", "description": "An encrypted archive cannot be scanned by mail filters; the password is usually in the body."},
+    {"id": "att.type_mismatch", "category": "attachments", "weight": 20, "title": "Content does not match the name", "description": "The bytes do not look like the file type the name or Content-Type claims."},
+    {"id": "att.html_page", "category": "attachments", "weight": 20, "title": "HTML or SVG attachment", "description": "A local web page that can show a fake login form without any link."},
+    {"id": "content.lure_pressure", "category": "content", "weight": 15, "title": "Lure combined with pressure", "description": "A familiar pretext (parcel, tax refund, bank, e-Devlet, prize) appears together with urgency, threats or a request for credentials."}
+  ],
+  "phrases": [
+    {"id": "tr.pressure", "lang": "tr", "kind": "pressure", "weight": 15, "title": "Acele ettirme (urgency, Turkish)", "patterns": [
+      "\\b\\d{1,3} ?(saat|gun|dakika) (icinde|icerisinde)",
+      "\\bderhal\\b", "\\bhemen\\b", "\\bacilen\\b", "\\bacil\\b",
+      "son (gun|firsat|uyari|hatirlatma)", "aksi (takdirde|halde)", "en gec (bugun|yarin)",
+      "suresi? (doluyor|dolmak uzere|sona eriyor)"
+    ]},
+    {"id": "tr.threat", "lang": "tr", "kind": "threat", "weight": 18, "title": "Korkutma (threat, Turkish)", "patterns": [
+      "hesab\\w* (askiya|kapatil|bloke|donduruldu|dondurulacak|kisitlan|iptal)",
+      "kart\\w* (bloke|iptal|kapatil|kullanima kapat)",
+      "(erisim\\w*|hizmet\\w*) (durdurul|kesil|engellen)",
+      "yasal (islem|takip|yollara)", "\\bicra\\w*", "kalici olarak (silin|kapatil)"
+    ]},
+    {"id": "tr.credential", "lang": "tr", "kind": "credential", "weight": 22, "title": "Bilgi isteme (credential request, Turkish)", "patterns": [
+      "sifre\\w* (gir|dogrula|guncelle|yenile|paylas|onayla)",
+      "(kimlik|kart|hesap|giris|musteri) bilgi\\w* (dogrula|guncelle|gir|onayla|teyit)",
+      "\\bcvv\\b", "\\bcvc\\b", "tc kimlik (no|numara)\\w*",
+      "sms (ile )?(gelen |gonderilen )?(kod|sifre)\\w*", "dogrulama kod\\w*", "son kullanma tarih\\w*"
+    ]},
+    {"id": "tr.cargo", "lang": "tr", "kind": "lure", "topic": "kargo", "weight": 10, "title": "Kargo bahanesi (parcel pretext, Turkish)", "patterns": [
+      "\\bkargo\\w*", "gonderi\\w* (teslim edilemedi|bekliyor|bekletiliyor|iade)",
+      "teslim(at)?\\w* (edilemedi|basarisiz|yapilamadi)", "gumruk (ucret|vergi|bedel)\\w*",
+      "adres bilgi\\w* (eksik|hatali|guncelle)", "takip (no|numara)\\w*", "dagitim (merkez|sube)\\w*"
+    ]},
+    {"id": "tr.edevlet", "lang": "tr", "kind": "lure", "topic": "e-devlet", "weight": 12, "title": "e-Devlet taklidi (government portal pretext, Turkish)", "patterns": [
+      "\\be-? ?devlet\\b", "e-?devlet kapisi", "vatandaslik (no|numara)\\w*",
+      "nufus (mudurlugu|cuzdan)\\w*", "\\bsgk\\b", "\\buyap\\b", "adli (sicil|makam)\\w*", "tebligat\\w*"
+    ]},
+    {"id": "tr.bank", "lang": "tr", "kind": "lure", "topic": "banka", "weight": 10, "title": "Banka bahanesi (bank pretext, Turkish)", "patterns": [
+      "(internet|mobil) (bankacilig|sube)\\w*", "kredi kart\\w*", "banka kart\\w*",
+      "olagan ?disi (islem|giris|hareket)\\w*", "supheli (islem|giris|hareket)\\w*",
+      "musteri (no|numara)\\w*", "hesap hareket\\w*", "\\bbankas?\\w*"
+    ]},
+    {"id": "tr.tax", "lang": "tr", "kind": "lure", "topic": "vergi", "weight": 12, "title": "Vergi iadesi bahanesi (tax refund pretext, Turkish)", "patterns": [
+      "vergi iade\\w*", "iade (tutar|alacag|bedel)\\w*", "gelir idaresi", "\\bgib\\b",
+      "hazine (iade|odeme)\\w*", "(fazla|yersiz) (odeme|tahsilat)\\w*"
+    ]},
+    {"id": "tr.prize", "lang": "tr", "kind": "lure", "topic": "odul", "weight": 12, "title": "Odul bahanesi (prize pretext, Turkish)", "patterns": [
+      "\\btebrik\\w*", "kazandiniz", "\\bhediye\\w*", "\\bodul\\w*", "cekilis\\w*", "\\bucretsiz\\b", "sansli\\w*"
+    ]},
+    {"id": "tr.bec", "lang": "tr", "kind": "bec", "weight": 22, "title": "Yonetici dolandiriciligi (executive fraud, Turkish)", "patterns": [
+      "acil (havale|eft|odeme|transfer)", "(havale|eft|odeme)\\w* (yap|gerceklestir|gonder)\\w*",
+      "hediye kart\\w*", "(kimseye|kimse ile) (soyleme|bahsetme|paylasma)", "gizli tut\\w*",
+      "musait mi(sin|siniz)", "yeni (iban|hesap numara)\\w*", "toplantidayim"
+    ]},
+    {"id": "en.pressure", "lang": "en", "kind": "pressure", "weight": 15, "title": "Urgency (English)", "patterns": [
+      "within \\d{1,3} (hours?|days?|minutes?)", "\\bimmediately\\b", "\\burgent(ly)?\\b",
+      "as soon as possible", "\\basap\\b", "final (notice|warning|reminder)", "\\bact now\\b",
+      "expires? (today|soon|in \\d+)", "last chance"
+    ]},
+    {"id": "en.threat", "lang": "en", "kind": "threat", "weight": 18, "title": "Threats (English)", "patterns": [
+      "account (has been |will be |is )?(suspended|locked|closed|disabled|restricted|terminated|on hold)",
+      "unusual (sign-?in|activity|login)", "legal action", "permanently (deleted|closed|removed)"
+    ]},
+    {"id": "en.credential", "lang": "en", "kind": "credential", "weight": 22, "title": "Credential request (English)", "patterns": [
+      "(verify|confirm|update|validate) (your )?(account|identity|password|login|payment|billing)",
+      "(enter|provide|re-?enter) (your )?(password|credentials|card)", "login details",
+      "\\bcvv\\b", "security code", "one-time (code|password|passcode)"
+    ]},
+    {"id": "en.delivery", "lang": "en", "kind": "lure", "topic": "parcel", "weight": 10, "title": "Parcel pretext (English)", "patterns": [
+      "(package|parcel|shipment) (is )?(on hold|could not be delivered|pending|waiting)",
+      "delivery (failed|attempt|fee)", "customs (fee|duty|charge)", "tracking number",
+      "reschedule (your )?delivery"
+    ]},
+    {"id": "en.tax", "lang": "en", "kind": "lure", "topic": "tax", "weight": 12, "title": "Tax refund pretext (English)", "patterns": [
+      "tax refund", "eligible for a refund", "refund (amount|of \\d)", "overpaid tax"
+    ]},
+    {"id": "en.prize", "lang": "en", "kind": "lure", "topic": "prize", "weight": 12, "title": "Prize pretext (English)", "patterns": [
+      "\\bcongratulations\\b", "you('ve| have) (won|been selected)", "\\bwinner\\b",
+      "claim your (prize|reward|gift)", "\\bgift card"
+    ]},
+    {"id": "en.bec", "lang": "en", "kind": "bec", "weight": 22, "title": "Executive fraud (English)", "patterns": [
+      "wire (transfer|the funds|payment)", "are you (available|at your desk)",
+      "(buy|purchase) (some )?gift cards", "keep (this|it) (confidential|between us)",
+      "change (of|in|to) (our )?(bank|payment) details", "new (bank )?account details", "urgent payment"
+    ]}
+  ],
+  "shorteners": ["bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "ow.ly", "buff.ly", "cutt.ly", "rebrand.ly", "shorturl.at", "tiny.cc", "rb.gy", "t.ly", "s.id", "v.gd"],
+  "freeMail": ["gmail.com", "googlemail.com", "outlook.com", "hotmail.com", "live.com", "yahoo.com", "icloud.com", "aol.com", "gmx.com", "yandex.com", "yandex.com.tr", "mail.ru", "proton.me", "protonmail.com"],
+  "protectedDomains": [],
+  "executableExtensions": ["exe", "scr", "com", "pif", "bat", "cmd", "js", "jse", "vbs", "vbe", "wsf", "wsh", "hta", "ps1", "msi", "jar", "lnk", "cpl", "reg", "iso", "img", "vhd", "apk", "dll"],
+  "macroExtensions": ["docm", "dotm", "xlsm", "xltm", "xlam", "pptm", "potm", "ppsm", "sldm"],
+  "archiveExtensions": ["zip", "rar", "7z", "gz", "tar", "cab", "ace"],
+  "documentExtensions": ["pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "rtf", "jpg", "jpeg", "png", "gif", "csv", "odt", "html", "htm"]
+}
