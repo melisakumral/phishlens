@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>phishlens</title>
+<meta name="description" content="Offline e-mail x-ray: sender, links, attachments and wording, scored with reasons.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-anatomy" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/><path d="M7 16h4M7 13h2" opacity=".6"/></symbol>
+    <symbol id="i-links" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-attach" viewBox="0 0 24 24"><path d="M20 11.5l-7.8 7.8a5 5 0 0 1-7-7L13 4.5a3.3 3.3 0 0 1 4.7 4.7l-7.8 7.8a1.7 1.7 0 0 1-2.4-2.4l7.1-7.1"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-rules" viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h12"/><circle cx="18" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="20" cy="18" r="2"/></symbol>
+    <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+    <symbol id="i-theme" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.1-8 9-4.6-.9-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+  </defs>
+</svg>
+
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#/overview" aria-label="phishlens overview">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="5" y="9" width="30" height="22" rx="3" class="bm-env"/>
+        <path d="M5 12l15 10 15-10" class="bm-flap"/>
+        <rect x="5" y="19" width="30" height="2.4" class="bm-scan"/>
+        <circle cx="31" cy="11" r="4.2" class="bm-dot"/>
+      </svg>
+      <span class="brand-word">phish<b>lens</b></span>
+    </a>
+    <nav class="nav" aria-label="Pages">
+      <a href="#/overview" data-page="overview"><svg><use href="#i-overview"/></svg><span>Overview</span></a>
+      <a href="#/anatomy" data-page="anatomy"><svg><use href="#i-anatomy"/></svg><span>Email anatomy</span></a>
+      <a href="#/links" data-page="links"><svg><use href="#i-links"/></svg><span>Links</span><em id="nav-links"></em></a>
+      <a href="#/attachments" data-page="attachments"><svg><use href="#i-attach"/></svg><span>Attachments</span><em id="nav-att"></em></a>
+      <a href="#/history" data-page="history"><svg><use href="#i-history"/></svg><span>History</span></a>
+      <a href="#/rules" data-page="rules"><svg><use href="#i-rules"/></svg><span>Rules</span></a>
+      <a href="#/about" data-page="about"><svg><use href="#i-about"/></svg><span>About</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="offline"><svg><use href="#i-shield"/></svg><span>Offline analysis<br><small>no DNS, no link fetch, no execution</small></span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumbs"><h1 id="page-title">Overview</h1><p id="page-sub">Inbox x-ray</p></div>
+      <div class="top-actions">
+        <span class="live" id="live" title="Live updates"><i></i><span>connecting</span></span>
+        <label class="btn" title="Analyze an .eml file in memory">
+          <svg><use href="#i-upload"/></svg><span>Analyze .eml</span>
+          <input type="file" id="upload" accept=".eml,message/rfc822" hidden>
+        </label>
+        <button class="btn icon" id="theme" type="button" title="Toggle light or dark film" aria-label="Toggle theme"><svg><use href="#i-theme"/></svg></button>
+      </div>
+    </header>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <section class="page" id="page-overview" data-title="Overview" data-sub="Inbox x-ray"></section>
+    <section class="page" id="page-anatomy" data-title="Email anatomy" data-sub="Layer by layer: header, body, links, attachments"></section>
+    <section class="page" id="page-links" data-title="Links" data-sub="Visible text against the real destination"></section>
+    <section class="page" id="page-attachments" data-title="Attachments" data-sub="Names, magic numbers and macro storage"></section>
+    <section class="page" id="page-history" data-title="History" data-sub="Every verdict, newest first"></section>
+    <section class="page" id="page-rules" data-title="Rules" data-sub="Weighted checks and Turkish and English phrase groups"></section>
+    <section class="page" id="page-about" data-title="About" data-sub="How phishlens reads a message"></section>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
