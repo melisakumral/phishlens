@@ -162,6 +162,7 @@ h2, h3 { margin: 0; font-weight: 600; letter-spacing: -.01em; }
 .kpi .val { font: 600 34px/1.1 var(--sans); letter-spacing: -.03em; margin-top: 8px; }
 .kpi .val small { font-size: 14px; color: var(--ink-3); font-weight: 500; margin-left: 4px; }
 .kpi .sub { color: var(--ink-3); font-size: 12.5px; }
+.kpi:has(svg) .sub { max-width: calc(100% - 118px); }
 .kpi svg.spark { position: absolute; right: 14px; bottom: 14px; width: 110px; height: 40px; }
 .kpi.alert .val { color: var(--crimson); }
 
