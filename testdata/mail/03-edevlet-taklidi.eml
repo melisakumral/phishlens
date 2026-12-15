@@ -1,0 +1,36 @@
+Return-Path: <tebligat@devlet-portal.example.org>
+Received: from mx.example.org (mx.example.org [198.51.100.40]) by inbox.example.org with ESMTPS id e2; Tue, 15 Dec 2026 10:12:44 +0300
+Received: from host.example.net (host.example.net [203.0.113.77]) by mx.example.org with ESMTP id e1; Tue, 15 Dec 2026 10:12:40 +0300
+Authentication-Results: mx.example.org; spf=fail smtp.mailfrom=devlet-portal.example.org; dkim=none; dmarc=fail (p=reject) header.from=devlet-portal.example.org
+From: "e-Devlet Kapisi" <tebligat@devlet-portal.example.org>
+To: vatandas@example.org
+Subject: =?iso-8859-9?Q?Elektronik_tebligat:_vergi_iadeniz_haz=FDr?=
+Date: Tue, 15 Dec 2026 10:12:31 +0300
+Message-ID: <tebligat-99120@host.example.net>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="ed-b"
+
+--ed-b
+Content-Type: text/plain; charset=iso-8859-9
+Content-Transfer-Encoding: quoted-printable
+
+Say=FDn vatanda=FE=FDm=FDz, vergi iadesi onaylanm=FD=FEt=FDr. =DDade tutar=FD: 1.250,00 TL.
+TC kimlik numaran=FDz=FD do=F0rulay=FDn. Aksi takdirde 48 saat i=E7inde iptal edilecektir.
+
+--ed-b
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+CjxoMj5lLURldmxldCBLYXDEsXPEsSAtIEVsZWt0cm9uaWsgVGVibGlnYXQ8
+L2gyPgo8cD5TYXnEsW4gdmF0YW5kYcWfxLFtxLF6LCBhZMSxbsSxemEgZMO8emVubGVuZW4gdmVy
+Z2kgaWFkZXNpIG9uYXlsYW5txLHFn3TEsXIuIMSwYWRlIHR1dGFyxLE6IDEuMjUwLDAwIFRMLjwv
+cD4KPHA+xLBhZGVuaXppbiBoZXNhYsSxbsSxemEgYWt0YXLEsWxtYXPEsSBpw6dpbiBUQyBraW1s
+aWsgbnVtYXJhbsSxesSxIHZlIGthcnQgYmlsZ2lsZXJpbml6aSBkb8SfcnVsYXnEsW4uCkFrc2kg
+dGFrZGlyZGUgaWFkZSB0YWxlYmluaXogNDggc2FhdCBpw6dpbmRlIGlwdGFsIGVkaWxlY2VrdGly
+LjwvcD4KPHA+PGEgaHJlZj0iaHR0cHM6Ly94bi0tODBhazZhYTkyZS5leGFtcGxlLm9yZy9naXJp
+cyI+aHR0cHM6Ly9naXJpcy5leGFtcGxlLm9yZy9lLWRldmxldDwvYT48L3A+Cjxmb3JtIGFjdGlv
+bj0iaHR0cHM6Ly9mb3JtLmV4YW1wbGUubmV0L3RvcGxhIiBtZXRob2Q9InBvc3QiPgo8aW5wdXQg
+bmFtZT0idGNrbiIgcGxhY2Vob2xkZXI9IlRDIEtpbWxpayBObyI+PGlucHV0IG5hbWU9InNpZnJl
+IiB0eXBlPSJwYXNzd29yZCI+CjxidXR0b24+R2lyacWfPC9idXR0b24+PC9mb3JtPgo8L2JvZHk+
+PC9odG1sPgo=
+--ed-b--

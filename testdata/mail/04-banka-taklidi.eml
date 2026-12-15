@@ -1,0 +1,58 @@
+Return-Path: <guvenlik@bаnk.example.com>
+Received: from mx.example.org (mx.example.org [198.51.100.40]) by inbox.example.org with ESMTPS id b2; Tue, 15 Dec 2026 11:30:20 +0300
+Received: from smtp.example.net (smtp.example.net [192.0.2.140]) by mx.example.org with ESMTPS id b1; Tue, 15 Dec 2026 11:30:17 +0300
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=bаnk.example.com; dkim=pass header.d=bаnk.example.com; dmarc=pass header.from=bаnk.example.com
+From: =?UTF-8?Q?=C3=96rnek_Bank_G=C3=BCvenlik?= <guvenlik@bаnk.example.com>
+To: musteri@example.org
+Subject: =?UTF-8?Q?Hesab=C4=B1n=C4=B1z_ask=C4=B1ya_al=C4=B1nacak?=
+Date: Tue, 15 Dec 2026 11:30:12 +0300
+Message-ID: <sec-30012@bаnk.example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="bk-outer"
+
+--bk-outer
+Content-Type: multipart/alternative; boundary="bk-inner"
+
+--bk-inner
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Say=C4=B1n =C3=96rnek Bank m=C3=BC=C5=9Fterimiz,
+
+=C4=B0nternet bankac=C4=B1l=C4=B1=C4=9F=C4=B1n=C4=B1zda ola=C4=9Fand=C4=B1=
+=C5=9F=C4=B1 i=C5=9Flem tespit edildi. G=C3=BCvenli=C4=9Finiz i=C3=A7in hes=
+ab=C4=B1n=C4=B1z ask=C4=B1ya al=C4=B1nacakt=C4=B1r.
+Hemen giri=C5=9F yaparak =C5=9Fifrenizi do=C4=9Frulay=C4=B1n ve m=C3=BC=C5=
+=9Fteri bilgilerinizi teyit edin.
+
+Ekteki g=C3=BCvenli formu da kullanabilirsiniz.
+
+=C3=96rnek Bank G=C3=BCvenlik Birimi
+
+--bk-inner
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><p>Say=C4=B1n =C3=96rnek Bank m=C3=BC=C5=9Fterimiz,</p>
+<p>=C4=B0nternet bankac=C4=B1l=C4=B1=C4=9F=C4=B1n=C4=B1zda <b>ola=C4=9Fand=
+=C4=B1=C5=9F=C4=B1 i=C5=9Flem</b> tespit edildi. G=C3=BCvenli=C4=9Finiz i=
+=C3=A7in hesab=C4=B1n=C4=B1z ask=C4=B1ya al=C4=B1nacakt=C4=B1r.</p>
+<p><a href=3D"https://b=D0=B0nk.example.com/giris">https://bank.example.com=
+/giris</a></p>
+<p>Hemen giri=C5=9F yaparak =C5=9Fifrenizi do=C4=9Frulay=C4=B1n.</p></body>=
+</html>
+
+--bk-inner--
+
+--bk-outer
+Content-Type: text/html; name="guvenli-dogrulama.html"
+Content-Disposition: attachment; filename="guvenli-dogrulama.html"
+Content-Transfer-Encoding: base64
+
+PCFET0NUWVBFIGh0bWw+PGh0bWw+PGJvZHk+PGgzPsOWcm5layBCYW5rIC0gR8O8dmVubGkgRG/E
+n3J1bGFtYTwvaDM+Cjxmb3JtIGFjdGlvbj0iaHR0cHM6Ly9iYW5rLmV4YW1wbGUuY29tLmRvZ3J1
+bGEuZXhhbXBsZS5uZXQvcG9zdCI+PGlucHV0IG5hbWU9Im11c3RlcmkiPjxpbnB1dCBuYW1lPSJz
+aWZyZSIgdHlwZT0icGFzc3dvcmQiPjwvZm9ybT4KPHA+QnUgZG9zeWEgcGhpc2hsZW5zIGnDp2lu
+IGhhesSxcmxhbm3EscWfIHphcmFyc8SxeiBiaXIgw7ZybmVrdGlyLjwvcD48L2JvZHk+PC9odG1s
+Pgo=
+--bk-outer--

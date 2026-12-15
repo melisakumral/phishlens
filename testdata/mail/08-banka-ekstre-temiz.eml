@@ -1,0 +1,32 @@
+Return-Path: <ekstre@bank.example.com>
+Received: from mx.example.org (mx.example.org [198.51.100.40]) by inbox.example.org with ESMTPS id s2; Mon, 14 Dec 2026 18:00:12 +0300
+Received: from mail.bank.example.com (mail.bank.example.com [192.0.2.10]) by mx.example.org with ESMTPS id s1; Mon, 14 Dec 2026 18:00:09 +0300
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=bank.example.com; dkim=pass header.d=bank.example.com; dmarc=pass header.from=bank.example.com
+From: =?UTF-8?Q?=C3=96rnek_Bank?= <ekstre@bank.example.com>
+To: musteri@example.org
+Subject: =?UTF-8?Q?Aral=C4=B1k_ayl=C4=B1k_hesap_=C3=B6zetiniz?=
+Date: Mon, 14 Dec 2026 18:00:00 +0300
+Message-ID: <ekstre-202612-881@bank.example.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="st-1"
+
+--st-1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+De=C4=9Ferli m=C3=BC=C5=9Fterimiz,
+
+Aral=C4=B1k d=C3=B6nemine ait ayl=C4=B1k hesap =C3=B6zetiniz ektedir. =C3=
+=96zetinize uygulamam=C4=B1zdan da ula=C5=9Fabilirsiniz.
+Bu e-postada sizden hi=C3=A7bir bilgi istemiyoruz.
+
+=C3=96rnek Bank
+
+--st-1
+Content-Type: application/pdf; name="hesap-ozeti-2026-12.pdf"
+Content-Disposition: attachment; filename="hesap-ozeti-2026-12.pdf"
+Content-Transfer-Encoding: base64
+
+JVBERi0xLjQKJSBwaGlzaGxlbnMgc2FtcGxlOiBhIFBERiBoZWFkZXIgYW5kIHBsYWNlaG9sZGVy
+IHRleHQgb25seS4KJSVFT0YK
+--st-1--

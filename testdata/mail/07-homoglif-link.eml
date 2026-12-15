@@ -1,0 +1,26 @@
+Return-Path: <no-reply@notify.example.org>
+Received: from mx.example.org (mx.example.org [198.51.100.40]) by inbox.example.org with ESMTPS id h2; Tue, 15 Dec 2026 15:48:02 +0300
+Received: from mailer.example.org (mailer.example.org [192.0.2.88]) by mx.example.org with ESMTPS id h1; Tue, 15 Dec 2026 15:47:59 +0300
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=notify.example.org; dkim=pass header.d=notify.example.org; dmarc=pass header.from=notify.example.org
+From: "account.example.com Security" <no-reply@notify.example.org>
+To: user@example.org
+Subject: Unusual sign-in activity on your account
+Date: Tue, 15 Dec 2026 15:47:50 +0300
+Message-ID: <signin-5521@notify.example.org>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<p>We detected an unusual sign-in to your account from a new device.</p>
+<p>If this was not you, review the activity immediately or your account wil=
+l be locked.</p>
+<p><a href=3D"https://account.example.com.verify-session.example.net/review=
+">https://account.example.com/review</a></p>
+<p><a href=3D"https://=D0=B0=D1=81=D1=81ount.example.com/secure">Review rec=
+ent activity</a></p>
+<p><a href=3D"https://account.example.com@198.51.100.23/login">Sign in to c=
+onfirm your identity</a></p>
+<p>Account Security Team</p>
+</body></html>
+

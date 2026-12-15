@@ -1,0 +1,54 @@
+Return-Path: <bounce@news.example.com>
+Received: from mx1.example.org (mx1.example.org [198.51.100.20]) by inbox.example.org with ESMTPS id 4aa1; Mon, 14 Dec 2026 09:02:11 +0300
+Received: from out.news.example.com (out.news.example.com [192.0.2.25]) by mx1.example.org with ESMTPS id 77b0; Mon, 14 Dec 2026 09:02:09 +0300
+Authentication-Results: mx1.example.org; spf=pass smtp.mailfrom=news.example.com; dkim=pass header.d=news.example.com; dmarc=pass header.from=news.example.com
+From: =?UTF-8?Q?B=C3=BClten_Ekibi?= <bulten@news.example.com>
+To: okur@example.org
+Subject: =?UTF-8?Q?Aral=C4=B1k_say=C4=B1s=C4=B1:_=C3=BC=C3=A7_yeni_yaz=C4=B1?=
+Date: Mon, 14 Dec 2026 09:02:00 +0300
+Message-ID: <bulten-2026-12@news.example.com>
+List-Unsubscribe: <https://news.example.com/abonelik>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="nl-b1"
+
+--nl-b1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Merhaba,
+
+Aral=C4=B1k say=C4=B1s=C4=B1nda bu ay blogda =C3=BC=C3=A7 yeni yaz=C4=B1 va=
+r:
+
+- Go ile tablo tabanl=C4=B1 test yaz=C4=B1m=C4=B1
+- K=C3=BC=C3=A7=C3=BCk komut sat=C4=B1r=C4=B1 ara=C3=A7lar=C4=B1 i=C3=A7in =
+yap=C4=B1land=C4=B1rma
+- G=C3=BCnl=C3=BCk kay=C4=B1tlar=C4=B1n=C4=B1 okunur tutmak
+
+Yaz=C4=B1lar=C4=B1n tamam=C4=B1: https://news.example.com/aralik
+
+=C4=B0yi okumalar,
+B=C3=BClten ekibi
+
+Bu e-postay=C4=B1 abone oldu=C4=9Funuz i=C3=A7in ald=C4=B1n=C4=B1z. Aboneli=
+kten =C3=A7=C4=B1kmak i=C3=A7in: https://news.example.com/abonelik
+
+--nl-b1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body style=3D"font-family:sans-serif">
+<h1>Aral=C4=B1k say=C4=B1s=C4=B1</h1>
+<p>Merhaba, bu ay blogda =C3=BC=C3=A7 yeni yaz=C4=B1 var:</p>
+<ul><li>Go ile tablo tabanl=C4=B1 test yaz=C4=B1m=C4=B1</li><li>K=C3=BC=C3=
+=A7=C3=BCk komut sat=C4=B1r=C4=B1 ara=C3=A7lar=C4=B1 i=C3=A7in yap=C4=B1lan=
+d=C4=B1rma</li><li>G=C3=BCnl=C3=BCk kay=C4=B1tlar=C4=B1n=C4=B1 okunur tutma=
+k</li></ul>
+<p><a href=3D"https://news.example.com/aralik">news.example.com/aralik</a><=
+/p>
+<p>=C4=B0yi okumalar,<br>B=C3=BClten ekibi</p>
+<p style=3D"color:#888">Abonelikten =C3=A7=C4=B1kmak i=C3=A7in <a href=3D"h=
+ttps://news.example.com/abonelik">buraya</a> bak=C4=B1n.</p>
+</body></html>
+
+--nl-b1--

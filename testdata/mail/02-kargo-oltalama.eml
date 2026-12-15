@@ -1,0 +1,27 @@
+Return-Path: <x8f3@bulk.example.net>
+Received: from relay.example.org (relay.example.org [198.51.100.30]) by inbox.example.org with ESMTP id c1; Tue, 15 Dec 2026 07:41:06 +0300
+Received: from vps17.example.net (unknown [203.0.113.45]) by relay.example.org with SMTP id c0; Tue, 15 Dec 2026 07:41:02 +0300
+Authentication-Results: relay.example.org; spf=softfail (domain of bulk.example.net does not designate 203.0.113.45) smtp.mailfrom=bulk.example.net; dkim=none; dmarc=fail (p=quarantine) header.from=kargo-takip.example.net
+From: =?UTF-8?Q?=C3=96rnek_Kargo?= <bilgi@kargo-takip.example.net>
+Reply-To: destek@mail.example.org
+To: alici@example.org
+Subject: =?UTF-8?B?R8O2bmRlcmluaXogdGVzbGltIGVkaWxlbWVkaSAtIGFkcmVzIGJpbGdpbml6aSBnw7xuY2VsbGV5aW4=?=
+Date: Tue, 15 Dec 2026 07:40:58 +0300
+Message-ID: <20261215074058.4471@vps17.example.net>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+CjxwPlNhecSxbiBtw7zFn3RlcmltaXosPC9wPgo8cD5LYXJnb251eiBhZHJl
+cyBiaWxnaWxlcmluaXppbiBla3NpayBvbG1hc8SxIG5lZGVuaXlsZSBkYcSfxLF0xLFtIG1lcmtl
+emluZGUgYmVrbGV0aWxpeW9yLgpHw7ZuZGVyaW5peiB0ZXNsaW0gZWRpbGVtZWRpLiA8Yj4yNCBz
+YWF0IGnDp2luZGU8L2I+IDE4LDkwIFRMIGfDvG1yw7xrIMO8Y3JldGkgw7ZkZW5tZXpzZSBnw7Zu
+ZGVyaW5peiBpYWRlIGVkaWxlY2VrdGlyLjwvcD4KPHA+VGFraXAgbnVtYXJhc8SxOiBUUjQ0NzEt
+MjAyNjwvcD4KPHA+PGEgaHJlZj0iaHR0cDovLzIwMy4wLjExMy40NS9vZGVtZS90cjQ0NzEiPmh0
+dHBzOi8va2FyZ28uZXhhbXBsZS5jb20vdGFraXAvVFI0NDcxPC9hPjwvcD4KPHA+w5ZkZW1lIGnD
+p2luIGthcnQgYmlsZ2lsZXJpbml6aSBkb8SfcnVsYXnEsW4gdmUgU01TIGlsZSBnZWxlbiBrb2R1
+IGdpcmluLjwvcD4KPHA+S8Sxc2EgYmHEn2xhbnTEsTogPGEgaHJlZj0iaHR0cHM6Ly9raXNhLmV4
+YW1wbGUubmV0L2s3UXgiPmtpc2EuZXhhbXBsZS5uZXQvazdReDwvYT48L3A+CjxzcGFuIHN0eWxl
+PSJkaXNwbGF5Om5vbmUiPm9yZGVyIGNvbmZpcm1hdGlvbiBuZXdzbGV0dGVyIHJlY2VpcHQ8L3Nw
+YW4+CjxwPsOWcm5layBLYXJnbyBNw7zFn3RlcmkgSGl6bWV0bGVyaTwvcD4KPC9ib2R5PjwvaHRt
+bD4K

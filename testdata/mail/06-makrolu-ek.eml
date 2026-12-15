@@ -1,0 +1,55 @@
+Return-Path: <billing@accounts.example.net>
+Received: from mx.example.org (mx.example.org [198.51.100.40]) by inbox.example.org with ESMTPS id m3; Tue, 15 Dec 2026 08:15:30 +0300
+Received: from gw.example.net (gw.example.net [203.0.113.200]) by mx.example.org with ESMTP id m2; Tue, 15 Dec 2026 08:15:27 +0300
+Received: from client.example.net (unknown [203.0.113.201]) by gw.example.net with SMTP id m1; Tue, 15 Dec 2026 09:40:00 +0300
+Authentication-Results: mx.example.org; spf=fail smtp.mailfrom=accounts.example.net; dkim=fail (body hash did not verify) header.d=accounts.example.net; dmarc=fail header.from=accounts.example.net
+From: Accounts Payable <billing@accounts.example.net>
+To: finance@example.org
+Subject: FINAL NOTICE: unpaid invoice 4471
+Date: Tue, 15 Dec 2026 08:15:20 +0300
+Message-ID: <inv4471@accounts.example.net>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mx-1"
+
+--mx-1
+Content-Type: text/plain; charset=us-ascii
+
+Dear customer,
+
+This is the final notice for invoice 4471. Payment must be received within 48 hours
+or your account will be suspended and passed to legal action.
+
+Open the attached invoice and enable editing and content to view it.
+The archive is protected, password: 4471
+
+Accounts Payable
+
+--mx-1
+Content-Type: application/msword; name="Invoice_4471.doc"
+Content-Disposition: attachment; filename="Invoice_4471.doc"
+Content-Transfer-Encoding: base64
+
+0M8R4KGxGuEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAABSAG8AbwB0ACAARQBuAHQAcgB5AAAAAAAAAAAAAAAAAAAAAABfAFYAQgBB
+AF8AUABSAE8ASgBFAEMAVAAKcGhpc2hsZW5zIHNhbXBsZTogYW4gT0xFIHNpZ25hdHVyZSBhbmQg
+c3RvcmFnZSBuYW1lcyBvbmx5LCBubyBtYWNybyBjb2RlLgo=
+
+--mx-1
+Content-Type: application/pdf; name="fatura.pdf.exe"
+Content-Disposition: attachment; filename="fatura.pdf.exe"
+Content-Transfer-Encoding: base64
+
+cGhpc2hsZW5zIHNhbXBsZTogcGxhaW4gdGV4dCB1bmRlciBhIGRvdWJsZSBleHRlbnNpb24uIEl0
+IGlzIG5vdCBhIHByb2dyYW0uCg==
+
+--mx-1
+Content-Type: application/zip; name="invoice_4471.zip"
+Content-Disposition: attachment; filename="invoice_4471.zip"
+Content-Transfer-Encoding: base64
+
+UEsDBBQACQAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAaW52b2ljZV80NDcxLnR4dHBoaXNobGVucyBz
+YW1wbGU6IHBsYWNlaG9sZGVyIHRleHQsIG5vdCBlbmNyeXB0ZWQgZGF0YS4KUEsHCEPdCVY4AAAA
+OAAAAFBLAQIUABQACQAAAAAAAABD3QlWOAAAADgAAAAQAAAAAAAAAAAAAAAAAAAAAABpbnZvaWNl
+XzQ0NzEudHh0UEsFBgAAAAABAAEAPgAAAHYAAAAAAA==
+--mx-1--

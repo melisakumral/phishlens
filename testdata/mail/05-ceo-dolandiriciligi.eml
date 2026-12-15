@@ -1,0 +1,27 @@
+Return-Path: <ayse.yilmaz.ofis@mail.example.net>
+Received: from mx.example.org (mx.example.org [198.51.100.40]) by inbox.example.org with ESMTPS id f2; Tue, 15 Dec 2026 13:05:09 +0300
+Received: from out.mail.example.net (out.mail.example.net [192.0.2.61]) by mx.example.org with ESMTPS id f1; Tue, 15 Dec 2026 13:05:06 +0300
+Authentication-Results: mx.example.org; spf=pass smtp.mailfrom=mail.example.net; dkim=pass header.d=mail.example.net; dmarc=pass header.from=mail.example.net
+From: =?UTF-8?Q?Ay=C5=9Fe_Y=C4=B1lmaz_-_Genel_M=C3=BCd=C3=BCr_ayse.yilmaz@corp.example.com?= <ayse.yilmaz.ofis@mail.example.net>
+Reply-To: =?UTF-8?Q?Ay=C5=9Fe_Y=C4=B1lmaz?= <odeme.onay@example.org>
+To: muhasebe@corp.example.com
+Subject: =?UTF-8?Q?M=C3=BCsait_misin=3F?=
+Date: Tue, 15 Dec 2026 13:05:01 +0300
+Message-ID: <CA+x91@mail.example.net>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Merhaba,
+
+M=C3=BCsait misin? =C5=9Eu an toplant=C4=B1day=C4=B1m, telefonla konu=C5=9F=
+am=C4=B1yorum.
+
+Bug=C3=BCn yeni bir tedarik=C3=A7iye acil havale yapman gerekiyor. Tutar 18=
+4.500 TL, yeni IBAN bilgisini birazdan iletece=C4=9Fim.
+Konu gizli, =C5=9Fimdilik kimseye s=C3=B6yleme. =C3=96demeyi yapt=C4=B1ktan=
+ sonra dekontu bu adrese g=C3=B6nder.
+
+Ay=C5=9Fe Y=C4=B1lmaz
+Genel M=C3=BCd=C3=BCr
+
