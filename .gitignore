@@ -1,0 +1,8 @@
+/bin/
+/dist/
+/phishlens
+/phishlens.exe
+*.test
+*.out
+coverage.*
+.DS_Store
