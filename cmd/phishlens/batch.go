@@ -57,7 +57,7 @@ func runBatch(args []string, stdout, stderr io.Writer) error {
 	var all []*engine.Report
 	var errs []string
 	for _, f := range files {
-		raw, err := os.ReadFile(f) // #nosec G304 -- the user names the folder to inspect
+		raw, err := os.ReadFile(f) // #nosec G304 G703 -- the user names the folder to inspect
 		if err == nil {
 			var r *engine.Report
 			if r, err = engine.AnalyzeBytes(raw, filepath.Base(f), set); err == nil {
@@ -90,7 +90,7 @@ func runBatch(args []string, stdout, stderr io.Writer) error {
 func collect(paths []string) ([]string, error) {
 	var out []string
 	for _, p := range paths {
-		fi, err := os.Stat(p)
+		fi, err := os.Stat(p) // #nosec G703 -- a path the user passed
 		if err != nil {
 			return nil, err
 		}
@@ -98,7 +98,7 @@ func collect(paths []string) ([]string, error) {
 			out = append(out, p)
 			continue
 		}
-		err = filepath.WalkDir(p, func(path string, d fs.DirEntry, err error) error {
+		err = filepath.WalkDir(p, func(path string, d fs.DirEntry, err error) error { // #nosec G703 -- a folder the user passed
 			if err != nil {
 				return err
 			}

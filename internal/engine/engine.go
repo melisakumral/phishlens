@@ -77,7 +77,8 @@ type Report struct {
 	AnalyzedAt  time.Time            `json:"analyzedAt"`
 }
 
-// Levels, from harmless to worst, with the lowest score of each.
+// Levels lists the verdict levels from harmless to worst, with the lowest
+// score of each.
 var Levels = []struct {
 	Name string
 	Min  int

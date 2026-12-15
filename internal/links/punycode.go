@@ -69,7 +69,7 @@ func decodePunycode(s string) (string, error) {
 		}
 		out = append(out, 0)
 		copy(out[i+1:], out[i:])
-		out[i] = rune(n)
+		out[i] = rune(n) // #nosec G115 -- n is checked against utf8.MaxRune above
 		i++
 	}
 	return string(out), nil

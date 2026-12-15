@@ -51,7 +51,7 @@ func runAnalyze(args []string, stdout, stderr io.Writer) error {
 		raw, err = io.ReadAll(io.LimitReader(stdin, 26<<20))
 		name = "stdin"
 	} else {
-		raw, err = os.ReadFile(pos[0])
+		raw, err = os.ReadFile(pos[0]) // #nosec G304 G703 -- the user names the file to inspect
 	}
 	if err != nil {
 		return err
